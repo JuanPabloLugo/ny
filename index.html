@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>NYC Architecture</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NYC Arch">
+<meta name="theme-color" content="#0d0d0d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Architecture buildings to visit in New York City">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMTIwIj4KICA8cmVjdCB3aWR0aD0iMzYwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMGQwZDBkIi8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQsIDE0KSBzY2FsZSgwLjg4LCAwLjc4KSI+CiAgICA8cGF0aAogICAgICBkPSIKICAgICAgICBNMCwxMDAKICAgICAgICBMMTAsMTAwIEwxMCw3MCBMMzYsNzAgTDM2LDEwMAogICAgICAgIEw1MiwxMDAgTDUyLDUyIEw3MCw1MiBMNzAsMTAwCiAgICAgICAgTDgyLDEwMCBMODIsNDAgTDg4LDQwIEw4OCwyNiBMODkuNSwyNiBMODkuNSwxNCBMOTEsMTQgTDkxLDI2IEw5Mi41LDI2IEw5Mi41LDQwIEwxMDIsNDAgTDEwMiwxMDAKICAgICAgICBMMTE4LDEwMCBMMTE4LDY0IEwxNTIsNjQgTDE1MiwxMDAKICAgICAgICBMMTY2LDEwMCBMMTY2LDQ4IEwxODgsNDggTDE4OCwxMDAKICAgICAgICBMMjAwLDEwMCBMMjAwLDU4IEwyMTQsNTggTDIxNCwzOCBMMjE2LDM4IEwyMTYsNTggTDIzMCw1OCBMMjMwLDEwMAogICAgICAgIEwyNDYsMTAwIEwyNDYsNzYgTDI2NCw3NiBMMjY0LDEwMAoiCiAgICAgIGZpbGw9Im5vbmUiCiAgICAgIHN0cm9rZT0iI2I4OTI0YSIKICAgICAgc3Ryb2tlLXdpZHRoPSIyLjQiCiAgICAgIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiCiAgICAgIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiCiAgICAvPgogIDwvZz4KPC9zdmc+">
+<style id="fonts">
+@font-face {
+  font-family: 'Poiret One';
+  font-style: normal;
+  font-weight: 400;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+</style>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0d0d0d; --border: #2a2a2a;
+    --accent: #b8924a; --accent2: #96712e; --text: #e8e4dc; --muted: #6b6760;
+  }
+  body { background: var(--bg); color: var(--text); font-family: 'Bahnschrift', 'DIN Alternate', 'Franklin Gothic Medium', sans-serif; font-weight: 300; min-height: 100vh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .header { padding: 48px 24px 32px; text-align: center; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 400px; height: 200px; background: radial-gradient(ellipse, rgba(184,146,74,0.12) 0%, transparent 70%); pointer-events: none; }
+  .header-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .header-title { font-family: 'Poiret One', sans-serif; -webkit-text-stroke: 0.4px currentColor; font-size: clamp(52px, 12vw, 88px); letter-spacing: 0.04em; line-height: 0.9; color: var(--text); }
+  .header-title span { color: var(--accent); display: block; }
+  .header-subtitle { margin-top: 16px; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; font-style: italic; }
+  .progress-wrap { padding: 0 24px 32px; max-width: 680px; margin: 0 auto; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .progress-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .progress-count { font-family: 'Poiret One', sans-serif; -webkit-text-stroke: 0.4px currentColor; font-size: 22px; letter-spacing: 0.05em; color: var(--accent); }
+  .progress-bar { height: 2px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); border-radius: 2px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); width: 0%; }
+  .content { max-width: 680px; margin: 0 auto; padding: 0 24px 80px; }
+  .map-wrap { max-width: 680px; margin: 0 auto 36px; padding: 0 24px; }
+  #map { width: 100%; height: 300px; border-radius: 10px; border: 1px solid var(--border); background: #1a1a1a; filter: grayscale(0.3) brightness(0.85); }
+  .map-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; text-align: center; }
+  .leaflet-popup-content-wrapper { background: #1a1a1a; color: var(--text); border-radius: 6px; border: 1px solid var(--accent); }
+  .leaflet-popup-content { font-family: 'Bahnschrift','DIN Alternate',sans-serif; font-size: 13px; margin: 8px 12px; }
+  .leaflet-popup-tip { background: #1a1a1a; }
+  .leaflet-container a.leaflet-popup-close-button { color: var(--muted); }
+  .leaflet-bar a { background: #1a1a1a; color: var(--accent); border-color: var(--border); }
+  .leaflet-bar a:hover { background: #2a2a2a; }
+  .zone-group { margin-bottom: 40px; }
+  .zone-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .zone-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .zone-name { font-family: 'Poiret One', sans-serif; -webkit-text-stroke: 0.4px currentColor; font-size: 18px; letter-spacing: 0.12em; color: var(--accent); }
+  .zone-count { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+  .building-card { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(42,42,42,0.6); cursor: pointer; transition: opacity 0.2s; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .building-card:last-child { border-bottom: none; }
+  .building-card:active { opacity: 0.7; }
+  .checkbox { width: 22px; height: 22px; border: 1.5px solid var(--border); border-radius: 4px; flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease; background: transparent; }
+  .building-card.done .checkbox { background: var(--accent); border-color: var(--accent); }
+  .checkmark { opacity: 0; transform: scale(0.5); transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .building-card.done .checkmark { opacity: 1; transform: scale(1); }
+  .building-info { flex: 1; min-width: 0; }
+  .building-name { font-size: 15px; font-weight: 400; color: var(--text); line-height: 1.3; transition: color 0.2s; }
+  .building-card.done .building-name { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(107,103,96,0.5); }
+  .building-meta { margin-top: 3px; font-size: 12px; color: var(--muted); font-style: italic; font-weight: 300; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .all-done { display: none; text-align: center; padding: 48px 24px; animation: fadeIn 0.5s ease; }
+  .all-done.visible { display: block; }
+  .all-done-emoji { font-size: 48px; margin-bottom: 16px; }
+  .all-done-title { font-family: 'Poiret One', sans-serif; -webkit-text-stroke: 0.4px currentColor; font-size: 36px; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+  .all-done-text { font-size: 14px; color: var(--muted); font-style: italic; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-eyebrow">Your personal guide</div>
+  <div class="header-title">NYC<span>Architecture</span></div>
+  <div class="header-subtitle">Buildings to see in the city</div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-meta">
+    <span class="progress-label">Progress</span>
+    <span class="progress-count" id="progressCount">0 / 0</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+<div class="map-wrap">
+  <div class="map-label">Where they are</div>
+  <div id="map"></div>
+</div>
+<div class="content" id="content"></div>
+<div class="all-done" id="allDone">
+  <div class="all-done-emoji">🏙️</div>
+  <div class="all-done-title">All buildings visited!</div>
+  <div class="all-done-text">You've seen them all. New York belongs to you.</div>
+</div>
+<script>
+const COORDS = {
+  "270park": [40.7556, -73.9755, "270 Park Avenue"],
+  "425park": [40.7596, -73.9714, "425 Park Avenue"],
+  "seagram": [40.7585, -73.9719, "Seagram Building"],
+  "lever": [40.7592, -73.9722, "Lever House"],
+  "waldorf": [40.7568, -73.9735, "Waldorf Astoria"],
+  "metlifeb": [40.7527, -73.9772, "MetLife Building"],
+  "helmsley": [40.754, -73.9764, "Helmsley Building"],
+  "gct": [40.7527, -73.9772, "Grand Central Terminal"],
+  "chrysler": [40.7516, -73.9755, "Chrysler Building"],
+  "onevand": [40.7529, -73.9785, "One Vanderbilt"],
+  "550mad": [40.7614, -73.9733, "550 Madison (AT&T/Sony)"],
+  "un": [40.7489, -73.968, "United Nations HQ"],
+  "cpt": [40.7663, -73.981, "Central Park Tower"],
+  "111w57": [40.7651, -73.9777, "111 West 57th (Steinway)"],
+  "432park": [40.7616, -73.9718, "432 Park Avenue"],
+  "220cps": [40.7676, -73.981, "220 Central Park South"],
+  "hearst": [40.7665, -73.9863, "Hearst Tower"],
+  "via57": [40.7714, -73.9931, "VIA 57 West"],
+  "empire": [40.7484, -73.9857, "Empire State Building"],
+  "metlifet": [40.7415, -73.9874, "MetLife Tower"],
+  "nylife": [40.7424, -73.9862, "New York Life Building"],
+  "flatiron": [40.7411, -73.9897, "Flatiron Building"],
+  "vessel": [40.7538, -74.0021, "The Vessel"],
+  "50hy": [40.7546, -74.001, "50 Hudson Yards"],
+  "30hy": [40.7536, -74.0019, "30 Hudson Yards"],
+  "35hy": [40.7541, -74.0001, "35 Hudson Yards"],
+  "15hy": [40.7533, -74.0009, "15 Hudson Yards"],
+  "littleisland": [40.7419, -74.0096, "Little Island"],
+  "160leroy": [40.7307, -74.0099, "160 Leroy Street"],
+  "bond40": [40.7259, -73.9924, "40 Bond Street"],
+  "newmuseum": [40.7222, -73.9929, "New Museum"],
+  "56leonard": [40.7176, -74.0055, "56 Leonard Street"],
+  "33thomas": [40.7173, -74.006, "33 Thomas Street"],
+  "guggenheim": [40.783, -73.959, "Guggenheim Museum"],
+  "armory": [40.7681, -73.9645, "Park Avenue Armory"],
+  "oculus": [40.7117, -74.011, "The Oculus"],
+  "pac": [40.7131, -74.0125, "Perelman PAC"],
+  "spruce8": [40.7106, -74.0052, "8 Spruce Street"],
+  "1wtc": [40.7127, -74.0134, "One World Trade Center"],
+  "stpatricks": [40.7585, -73.9762, "St. Patrick's Cathedral"],
+  "radiator": [40.7528, -73.9838, "American Radiator Building"],
+  "zaha520": [40.7516, -74.0048, "520 West 28th (Zaha Hadid)"],
+  "lantern": [40.7430, -74.0073, "Lantern House"],
+  "onehighline": [40.7447, -74.0076, "One High Line (The XI)"],
+  "nouvel100": [40.7461, -74.0078, "100 Eleventh Avenue"],
+  "hl23": [40.7508, -74.0045, "HL23"],
+  "isseymiyake": [40.7424, -73.9862, "Issey Miyake Flagship"],
+  "ando152": [40.7211, -73.9954, "152 Elizabeth St (Tadao Ando)"],
+  "william130": [40.7091, -74.0062, "130 William (David Adjaye)"],
+  "rockefeller": [40.7587, -73.9787, "Rockefeller Center / 30 Rock"],
+  "gebuilding": [40.7572, -73.9725, "General Electric Building"]
+};
+
+const buildings = [
+  {
+    zone: "Midtown East",
+    items: [
+      { id: "270park",   name: "270 Park Avenue",        meta: "JPMorgan HQ · Foster + Partners · 2025 · 1,388 ft supertall" },
+      { id: "425park",   name: "425 Park Avenue",        meta: "Foster + Partners · 2022 · First full-block tower on Park Ave in 50 yrs" },
+      { id: "seagram",   name: "Seagram Building",       meta: "375 Park Ave · Mies van der Rohe · 1958 · International Style" },
+      { id: "lever",     name: "Lever House",            meta: "390 Park Ave · SOM / Gordon Bunshaft · 1952 · Modernist" },
+      { id: "waldorf",   name: "Waldorf Astoria",        meta: "301 Park Ave · Schultze & Weaver · 1931 · Art Deco" },
+      { id: "metlifeb",  name: "MetLife Building",       meta: "200 Park Ave · Gropius · Belluschi · 1963 · ex-Pan Am" },
+      { id: "helmsley",  name: "Helmsley Building",      meta: "230 Park Ave · Warren & Wetmore · 1929 · Beaux-Arts" },
+      { id: "gct",       name: "Grand Central Terminal", meta: "42nd St & Park Ave · Warren & Wetmore · 1913 · Beaux-Arts" },
+      { id: "chrysler",  name: "Chrysler Building",      meta: "405 Lexington Ave · William Van Alen · 1930 · Art Deco" },
+      { id: "onevand",   name: "One Vanderbilt",         meta: "1 Vanderbilt Ave · KPF · 2020 · 1,401 ft futurist supertall" },
+      { id: "550mad",    name: "550 Madison (AT&T/Sony Building)", meta: "Philip Johnson & John Burgee · 1984 · Postmodern · Chippendale top" },
+      { id: "stpatricks", name: "St. Patrick's Cathedral",  meta: "631 Fifth Ave · James Renwick Jr. · 1878 · Gothic Revival" },
+      { id: "gebuilding", name: "General Electric Building", meta: "570 Lexington Ave · Cross & Cross · 1931 · Art Deco · Lightning-bolt crown" },
+      { id: "rockefeller", name: "Rockefeller Center / 30 Rock", meta: "45 Rockefeller Plaza · Raymond Hood · 1931–39 · Art Deco complex" },
+    ]
+  },
+  {
+    zone: "Turtle Bay",
+    items: [
+      { id: "un",        name: "United Nations Headquarters", meta: "1st Ave & E 42nd–48th · Harrison, Le Corbusier, Niemeyer · 1952" },
+    ]
+  },
+  {
+    zone: "Billionaires' Row",
+    items: [
+      { id: "cpt",       name: "Central Park Tower",     meta: "217 W 57th St · Adrian Smith + Gordon Gill · 2020 · 1,550 ft · World's tallest residential" },
+      { id: "111w57",    name: "111 West 57th (Steinway Tower)", meta: "SHoP Architects · 2021 · 1,428 ft · World's most slender skyscraper" },
+      { id: "432park",   name: "432 Park Avenue",        meta: "Rafael Viñoly · 2015 · 1,398 ft · Minimalist concrete grid" },
+      { id: "220cps",    name: "220 Central Park South", meta: "Robert A.M. Stern · 2019 · 953 ft · Limestone · Only Row tower on the park" },
+    ]
+  },
+  {
+    zone: "Midtown West",
+    items: [
+      { id: "hearst",    name: "Hearst Tower",           meta: "300 W 57th St · Foster + Partners · 2006 · Diagrid glass over Art Deco base" },
+      { id: "via57",     name: "VIA 57 West",            meta: "625 W 57th St · BIG / Bjarke Ingels · 2016 · Courtscraper" },
+    ]
+  },
+  {
+    zone: "NoMad / Midtown South",
+    items: [
+      { id: "empire",    name: "Empire State Building",  meta: "350 Fifth Ave · Shreve, Lamb & Harmon · 1931 · Art Deco" },
+      { id: "metlifet",  name: "MetLife Tower",          meta: "1 Madison Ave · Napoleon LeBrun & Sons · 1909 · Venetian campanile clock tower" },
+      { id: "nylife",    name: "New York Life Building",  meta: "51 Madison Ave · Cass Gilbert · 1928 · Gothic Revival · Gilded pyramid roof" },
+      { id: "radiator",  name: "American Radiator Building", meta: "40 W 40th St · Raymond Hood · 1924 · Black & gold · Gothic/Art Deco" },
+      { id: "isseymiyake", name: "Issey Miyake Flagship",  meta: "New York Life Bldg · SO-IL · 2026 · Interior in Cass Gilbert landmark" },
+    ]
+  },
+  {
+    zone: "Flatiron",
+    items: [
+      { id: "flatiron",  name: "Flatiron Building",      meta: "175 Fifth Ave · Daniel Burnham · 1902 · Beaux-Arts" },
+    ]
+  },
+  {
+    zone: "Hudson Yards",
+    items: [
+      { id: "vessel",    name: "The Vessel",             meta: "Heatherwick Studio · 2019 · Reopened 2024" },
+      { id: "50hy",      name: "50 Hudson Yards",        meta: "Foster + Partners · 2022 · 1,011 ft · Meta & BlackRock HQ" },
+      { id: "30hy",      name: "30 Hudson Yards",        meta: "KPF · 2019 · 1,268 ft · Edge observation deck" },
+      { id: "35hy",      name: "35 Hudson Yards",        meta: "SOM / David Childs · 2019 · 1,000 ft · Equinox hotel" },
+      { id: "15hy",      name: "15 Hudson Yards",        meta: "Diller Scofidio + Renfro · 2019 · 910 ft · Clover-shaped supertall" },
+    ]
+  },
+  {
+    zone: "Meatpacking & West Chelsea",
+    items: [
+      { id: "lantern",     name: "Lantern House",          meta: "515 W 18th St · Heatherwick Studio · 2021 · Bay-window towers straddling the High Line" },
+      { id: "onehighline", name: "One High Line (The XI)",  meta: "76 Eleventh Ave · BIG / Bjarke Ingels · 2024 · Twisting twin towers" },
+      { id: "zaha520",     name: "520 West 28th Street",    meta: "Zaha Hadid · 2017 · Her only NYC building · Chevron steel facade" },
+      { id: "nouvel100",   name: "100 Eleventh Avenue",     meta: "Jean Nouvel · 2010 · 1,650-pane 'vision machine' curtain wall" },
+      { id: "hl23",        name: "HL23",                   meta: "515 W 23rd St · Neil Denari · 2011 · Cantilevers over the High Line" },
+      { id: "littleisland", name: "Little Island",         meta: "Pier 55 · Heatherwick Studio · 2021 · Park on 132 tulip columns" },
+    ]
+  },
+  {
+    zone: "West Village",
+    items: [
+      { id: "160leroy",  name: "160 Leroy Street",       meta: "Herzog & de Meuron · 2018 · Curved concrete · Niemeyer-inspired" },
+    ]
+  },
+  {
+    zone: "NoHo & Nolita",
+    items: [
+      { id: "bond40",    name: "40 Bond Street",         meta: "Herzog & de Meuron · 2007 · Green glass graffiti facade" },
+      { id: "ando152",   name: "152 Elizabeth Street",    meta: "Tadao Ando · 2018 · His first NYC building · Concrete, glass & living green wall" },
+    ]
+  },
+  {
+    zone: "Lower East Side",
+    items: [
+      { id: "newmuseum", name: "New Museum",             meta: "235 Bowery · SANAA + OMA expansion · Reopened 2026" },
+    ]
+  },
+  {
+    zone: "TriBeCa",
+    items: [
+      { id: "56leonard", name: "56 Leonard Street",      meta: "Herzog & de Meuron · 2017 · 60 floors · The Jenga Tower" },
+      { id: "33thomas",  name: "33 Thomas St (Long Lines Building)", meta: "John Carl Warnecke · 1974 · Windowless Brutalist fortress" },
+    ]
+  },
+  {
+    zone: "Upper East Side",
+    items: [
+      { id: "guggenheim", name: "Solomon R. Guggenheim Museum", meta: "1071 Fifth Ave · Frank Lloyd Wright · 1959 · Spiral rotunda" },
+      { id: "armory",    name: "Park Avenue Armory",     meta: "643 Park Ave · 66th–67th St · 1880 · Tiffany & Stanford White interiors" },
+    ]
+  },
+  {
+    zone: "Financial District",
+    items: [
+      { id: "oculus",    name: "The Oculus",             meta: "Santiago Calatrava · 2016 · WTC Transportation Hub" },
+      { id: "pac",       name: "Perelman Performing Arts Center", meta: "251 Fulton St · REX / Joshua Ramus · 2023 · Glowing marble cube" },
+      { id: "william130", name: "130 William",            meta: "David Adjaye · 2022 · 800 ft · Hand-cast concrete arched facade" },
+      { id: "spruce8",   name: "8 Spruce Street",        meta: "Frank Gehry · 2011 · Beekman Tower" },
+      { id: "1wtc",      name: "One World Trade Center", meta: "SOM · 2014 · 1,776 ft · Tallest in Western Hemisphere" },
+    ]
+  }
+]
+
+const TOTAL = buildings.reduce((sum, z) => sum + z.items.length, 0);
+let state = {};
+
+function loadState() {
+  try { const s = localStorage.getItem('nyc-arch-v4'); if (s) state = JSON.parse(s); } catch(e) { state = {}; }
+}
+function saveState() {
+  try { localStorage.setItem('nyc-arch-v4', JSON.stringify(state)); } catch(e) {}
+}
+function toggle(id) { state[id] = !state[id]; saveState(); render(); }
+function getCheckedCount() { return Object.values(state).filter(Boolean).length; }
+
+function render() {
+  const checked = getCheckedCount();
+  document.getElementById('progressCount').textContent = `${checked} / ${TOTAL}`;
+  document.getElementById('progressFill').style.width = `${(checked / TOTAL) * 100}%`;
+  document.getElementById('allDone').classList.toggle('visible', checked === TOTAL);
+
+  document.getElementById('content').innerHTML = buildings.map(zone => {
+    const zoneChecked = zone.items.filter(b => state[b.id]).length;
+    return `
+      <div class="zone-group">
+        <div class="zone-header">
+          <div class="zone-dot"></div>
+          <div class="zone-name">${zone.zone}</div>
+          <div class="zone-count">${zoneChecked}/${zone.items.length}</div>
+        </div>
+        ${zone.items.map(b => `
+          <div class="building-card ${state[b.id] ? 'done' : ''}" onclick="toggle('${b.id}')">
+            <div class="checkbox">
+              <svg class="checkmark" width="12" height="10" viewBox="0 0 12 10" fill="none">
+                <path d="M1 5L4.5 8.5L11 1" stroke="#0d0d0d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="building-info">
+              <div class="building-name">${b.name}</div>
+              <div class="building-meta">${b.meta}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+  }).join('');
+}
+
+loadState();
+
+function initMap() {
+  if (typeof L === 'undefined') return; // offline: Leaflet didn't load, skip silently
+  const el = document.getElementById('map');
+  if (!el) return;
+  const map = L.map('map', { scrollWheelZoom: false, attributionControl: false }).setView([40.748, -73.99], 12);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    subdomains: 'abcd'
+  }).addTo(map);
+  const markerStyle = { radius: 5, fillColor: '#b8924a', color: '#0d0d0d', weight: 1.5, opacity: 1, fillOpacity: 0.95 };
+  const bounds = [];
+  Object.keys(COORDS).forEach(id => {
+    const [lat, lon, label] = COORDS[id];
+    bounds.push([lat, lon]);
+    L.circleMarker([lat, lon], markerStyle)
+      .addTo(map)
+      .bindPopup(label, { closeButton: true });
+  });
+  if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+  // Force Leaflet to re-measure the container once layout settles (fixes blank/gray map)
+  setTimeout(() => { map.invalidateSize(); if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] }); }, 300);
+}
+
+render();
+window.addEventListener('load', initMap);
+</script>
+</body>
+</html>
