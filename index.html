@@ -30,10 +30,8 @@
   body { background: var(--bg); color: var(--text); font-family: 'Bahnschrift', 'DIN Alternate', 'Franklin Gothic Medium', sans-serif; font-weight: 300; min-height: 100vh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
   .header { padding: 48px 24px 32px; text-align: center; position: relative; overflow: hidden; }
   .header::before { content: ''; position: absolute; top: -60px; left: 50%; transform: translateX(-50%); width: 400px; height: 200px; background: radial-gradient(ellipse, rgba(184,146,74,0.12) 0%, transparent 70%); pointer-events: none; }
-  .header-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
   .header-title { font-family: 'Poiret One', sans-serif; -webkit-text-stroke: 0.4px currentColor; font-size: clamp(52px, 12vw, 88px); letter-spacing: 0.04em; line-height: 0.9; color: var(--text); }
   .header-title span { color: var(--accent); display: block; }
-  .header-subtitle { margin-top: 16px; font-size: 13px; color: var(--muted); letter-spacing: 0.02em; font-style: italic; }
   .progress-wrap { padding: 0 24px 32px; max-width: 680px; margin: 0 auto; }
   .progress-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .progress-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
@@ -76,9 +74,7 @@
 </head>
 <body>
 <div class="header">
-  <div class="header-eyebrow">Your personal guide</div>
   <div class="header-title">NYC<span>Architecture</span></div>
-  <div class="header-subtitle">Buildings to see in the city</div>
 </div>
 <div class="progress-wrap">
   <div class="progress-meta">
@@ -149,7 +145,12 @@ const COORDS = {
   "ando152": [40.7211, -73.9954, "152 Elizabeth St (Tadao Ando)"],
   "william130": [40.7091, -74.0062, "130 William (David Adjaye)"],
   "rockefeller": [40.7587, -73.9787, "Rockefeller Center / 30 Rock"],
-  "gebuilding": [40.7572, -73.9725, "General Electric Building"]
+  "gebuilding": [40.7572, -73.9725, "General Electric Building"],
+  "oma121": [40.7394, -73.9855, "121 East 22nd Street (OMA)"],
+  "nytbuilding": [40.7561, -73.9900, "New York Times Building"],
+  "whitney": [40.7396, -74.0089, "Whitney Museum of American Art"],
+  "mercer40": [40.7236, -74.0009, "40 Mercer Street (Jean Nouvel)"],
+  "cooper41": [40.7285, -73.9903, "41 Cooper Square (Cooper Union)"]
 };
 
 const buildings = [
@@ -192,6 +193,7 @@ const buildings = [
     items: [
       { id: "hearst",    name: "Hearst Tower",           meta: "300 W 57th St · Foster + Partners · 2006 · Diagrid glass over Art Deco base" },
       { id: "via57",     name: "VIA 57 West",            meta: "625 W 57th St · BIG / Bjarke Ingels · 2016 · Courtscraper" },
+      { id: "nytbuilding", name: "New York Times Building", meta: "620 Eighth Ave · Renzo Piano · 2007 · 52 floors · 175,000 ceramic-rod sunscreen" },
     ]
   },
   {
@@ -205,9 +207,10 @@ const buildings = [
     ]
   },
   {
-    zone: "Flatiron",
+    zone: "Flatiron & Gramercy",
     items: [
       { id: "flatiron",  name: "Flatiron Building",      meta: "175 Fifth Ave · Daniel Burnham · 1902 · Beaux-Arts" },
+      { id: "oma121",    name: "121 East 22nd Street",    meta: "OMA / Shohei Shigematsu · 2019 · Koolhaas's first NYC building · Prismatic corner" },
     ]
   },
   {
@@ -229,6 +232,7 @@ const buildings = [
       { id: "nouvel100",   name: "100 Eleventh Avenue",     meta: "Jean Nouvel · 2010 · 1,650-pane 'vision machine' curtain wall" },
       { id: "hl23",        name: "HL23",                   meta: "515 W 23rd St · Neil Denari · 2011 · Cantilevers over the High Line" },
       { id: "littleisland", name: "Little Island",         meta: "Pier 55 · Heatherwick Studio · 2021 · Park on 132 tulip columns" },
+      { id: "whitney",     name: "Whitney Museum",          meta: "99 Gansevoort St · Renzo Piano · 2015 · At foot of the High Line" },
     ]
   },
   {
@@ -238,10 +242,22 @@ const buildings = [
     ]
   },
   {
+    zone: "SoHo",
+    items: [
+      { id: "mercer40",  name: "40 Mercer Street",        meta: "Jean Nouvel · 2006 · Mondrian-inspired blue & red facade · His first NYC project" },
+    ]
+  },
+  {
     zone: "NoHo & Nolita",
     items: [
       { id: "bond40",    name: "40 Bond Street",         meta: "Herzog & de Meuron · 2007 · Green glass graffiti facade" },
       { id: "ando152",   name: "152 Elizabeth Street",    meta: "Tadao Ando · 2018 · His first NYC building · Concrete, glass & living green wall" },
+    ]
+  },
+  {
+    zone: "East Village",
+    items: [
+      { id: "cooper41",  name: "41 Cooper Square (Cooper Union)", meta: "Thom Mayne / Morphosis · 2009 · Pritzker 2005 · Perforated steel skin · Public atrium" },
     ]
   },
   {
